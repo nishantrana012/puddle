@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+
+{% block title %}Dashboard{% endblock title %}
+
+{% block content %}
+    <div class="p-4">
+        <div class="mb-4 flex justify-end">
+            <form action="{% url 'core:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 cursor-pointer">Logout</button>
+            </form>
+        </div>
+        <h2 class="text-2xl font-bold mb-4 text-center">Hello, {{ user.username }}!</h2>
+        <h2 class="text-2xl font-bold mb-4 text-center">Your Items</h2>
+        {% if items %}
+        <div class="flex flex-wrap gap-4 justify-center">
+            {% for item in items %}
+                <div class="border border-gray-300 p-4 rounded shadow hover:shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-1">
+                    <a href="{% url 'items:detail' item.id %}">
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-52 h-52 object-contain rounded-xl">
+                        <h3>{{ item.name }}</h3>
+                    </a>
+                    <p class="text-green-500">${{ item.price }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="text-center text-gray-700">You have not listed any items yet.</p>
+        {% endif %}
+    </div>
+{% endblock content %}

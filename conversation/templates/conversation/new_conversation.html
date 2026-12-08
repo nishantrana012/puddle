@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+
+{% block title %}New Conversation{% endblock title %}
+
+{% block content %}
+    <div>
+        <h1 class="text-2xl font-bold ml-4">New Conversation</h1>
+        <form method="post" class="bg-gray-100 p-8 rounded-xl shadow m-4">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="bg-green-500 text-white px-4 py-2 mt-2 rounded hover:bg-green-600 cursor-pointer">Start Conversation</button>
+        </form>
+    </div>
+
+{% endblock content %}
