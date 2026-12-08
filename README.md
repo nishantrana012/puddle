@@ -27,8 +27,8 @@ The versions above reflect the development environment used for this project. Th
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/nishantrana012/puddle.git
+cd puddle
 ```
 
 ### 2. Create and activate a virtual environment
@@ -55,10 +55,9 @@ python -m pip install "Django==6.1.4" "django-tailwind==4.6.0" "Pillow==13.0.0"
 
 ### 4. Initialize the database
 
-The Django project is in the `puddle` directory. Run management commands from there:
+Run management commands from the cloned repository root, the directory containing `manage.py`:
 
 ```bash
-cd puddle
 python manage.py migrate
 python manage.py createsuperuser
 ```
@@ -67,7 +66,7 @@ Use the superuser account to sign in to Django admin at `/admin/` and add catego
 
 ### 5. Start the development server
 
-Run Tailwind and Django in two separate terminals. In both terminals, change into the `puddle` directory and activate the virtual environment.
+Run Tailwind and Django in two separate terminals. In both terminals, stay in the repository root (the directory containing `manage.py`) and activate the virtual environment.
 
 **Terminal 1 — Tailwind watcher:**
 
@@ -103,7 +102,7 @@ python manage.py tailwind dev
 
 ## Tailwind CSS
 
-The Tailwind source stylesheet is `puddle/theme/static_src/src/styles.css`; compiled CSS is served from the theme app. During development, keep the Tailwind watcher running with `python manage.py tailwind dev` or `python manage.py tailwind start`.
+The Tailwind source stylesheet is `theme/static_src/src/styles.css`; compiled CSS is served from the theme app. During development, keep the Tailwind watcher running with `python manage.py tailwind dev` or `python manage.py tailwind start`.
 
 To compile CSS for a production build:
 
@@ -113,7 +112,7 @@ python manage.py tailwind build
 
 ## Tests and checks
 
-Run the Django test suite and system check from the `puddle` directory:
+Run the Django test suite and system check from the repository root:
 
 ```bash
 python manage.py test
@@ -126,7 +125,7 @@ The project currently has no implemented automated tests.
 
 The checked-in settings are for local development, not production. Before deploying, configure a private `SECRET_KEY`, set `DEBUG=False`, define `ALLOWED_HOSTS`, configure HTTPS and secure cookies, and use a production email backend and database. Do not publish a real secret key.
 
-Uploaded media is stored under `puddle/media/` during development and is served locally by Django. Configure persistent media storage and appropriate static-file handling for a production deployment. Review Django's deployment checklist and run:
+Uploaded media is stored under `media/` during development and is served locally by Django. Configure persistent media storage and appropriate static-file handling for a production deployment. Review Django's deployment checklist and run:
 
 ```bash
 python manage.py check --deploy
